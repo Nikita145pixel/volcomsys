@@ -93,3 +93,4 @@ volcomsys-redesign/
 ## Фирменный логотип
 
 Используемые на сайте PNG-логотипы и порядок их подключения описаны в `LOGO_UPDATE_RU.md`.
+# volcomsys
