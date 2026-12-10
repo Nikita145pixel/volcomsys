@@ -1,0 +1,24 @@
+OPEN SERVER PANEL 6 — НАСТРОЙКА ПРОЕКТА
+
+1. Папку проекта разместите здесь:
+   C:\OSPanel\home\volcomsys-redesign.local\
+
+2. Внутри папки проекта должны находиться app, database, public, storage, tests и composer.json.
+   Не помещайте app/database/storage внутрь public.
+
+3. В существующем файле .osp\project.ini проверьте секцию [volcomsys-redesign.local].
+   В ней должна быть строка:
+   public_dir = {base_dir}\public
+   Не удаляйте остальные настройки проекта (например, php_engine / web_engine).
+   Если секции нет — добавьте её; если секция есть — добавьте/исправьте только public_dir.
+
+4. Перезапустите Open Server Panel и убедитесь, что для проекта включены Apache (с mod_rewrite) и PHP. Если проект работает только на Nginx/PHP-FCGI, правила .htaccess не применяются; используйте Apache или настройте Nginx rewrite отдельно.
+
+5. Откройте http://volcomsys-redesign.local/
+
+6. Для проверки PHP откройте http://volcomsys-redesign.local/_check-runtime.php
+   Диагностический файл лежит в public/php. После успешной проверки удалите
+   public/php/_check-runtime.php.
+
+ВАЖНО: Распаковывая новый архив поверх существующей папки проекта, сначала сделайте
+резервную копию. Сохраните уже настроенную папку .osp; её не нужно перезаписывать.

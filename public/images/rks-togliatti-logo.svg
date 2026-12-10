@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="260" viewBox="0 0 1040 260" role="img" aria-labelledby="title desc">
+<title id="title">РКС Тольятти — Волжские коммунальные системы</title>
+<desc id="desc">Красная дуга и синий геометрический знак РКС, надпись РКС Тольятти.</desc>
+<defs><linearGradient id="blue" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#245a9f"/><stop offset="1" stop-color="#103c78"/></linearGradient></defs>
+<g transform="translate(14 18) scale(.62)">
+  <path fill="#e31e2b" d="M27 280C9 251 0 218 0 183 0 82 80 0 180 0s180 82 180 183c0 35-9 68-27 97l-41-39c9-18 14-37 14-58 0-70-56-126-126-126S54 113 54 183c0 21 5 40 14 58z"/>
+  <path fill="url(#blue)" d="M31 276 180 127l149 149-44 44-105-105L75 320z"/>
+  <path fill="#1b478f" d="m157 343 23-23 23 23-23 23z"/>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" fill="#123f78">
+  <text x="270" y="143" font-size="142" font-weight="800" letter-spacing="-5">РКС</text>
+  <text x="278" y="218" font-size="48" font-weight="700" letter-spacing="5">ТОЛЬЯТТИ</text>
+</g>
+</svg>

@@ -1,0 +1,79 @@
+VOLCOMSYS — ЗАПУСК ПРОЕКТА ЧЕРЕЗ VS CODE И OPEN SERVER PANEL 6.5.1
+
+1. РЕЗЕРВНАЯ КОПИЯ И РАСПАКОВКА
+
+Перед заменой файлов скопируйте текущую папку проекта в резервное место.
+Распакуйте архив во временную папку. Откройте вложенную папку volcomsys-redesign и скопируйте её содержимое в рабочую папку проекта:
+C:\OSPanel\home\volcomsys-redesign\
+
+Это путь к папке проекта, которую вы ранее открывали в VS Code и терминале (без .local в имени папки). Не создавайте дополнительную вложенность вида:
+C:\OSPanel\home\volcomsys-redesign\volcomsys-redesign\public
+
+В корне рабочей папки должны находиться .osp, app, database, public, storage, tests, vendor, composer.json и README.md.
+Папку connections не используйте для запуска сайта: это старая отдельная копия.
+
+2. ОТКРЫТИЕ ПРОЕКТА В VISUAL STUDIO CODE
+
+1) Запустите Visual Studio Code.
+2) Выберите меню File → Open Folder (Файл → Открыть папку).
+3) Укажите C:\OSPanel\home\volcomsys-redesign\ и нажмите «Выбор папки».
+4) В левой панели VS Code проверьте, что видны папки .osp, app, database, public и vendor.
+5) Для редактирования открывайте файлы именно из этой папки.
+
+VS Code используется для просмотра и редактирования кода. Кнопка Go Live / Live Server не запускает PHP и для этого проекта не подходит.
+
+3. OPEN SERVER PANEL
+
+В файле .osp\project.ini сохранены настройки:
+- домен: volcomsys-redesign.local;
+- веб-сервер: Apache;
+- PHP: PHP-8.5;
+- web_root = {base_dir}\public.
+
+Не меняйте web_root: корневая веб-папка по-прежнему public. Внутренние ссылки уже записаны с префиксом /public, а правило в public\.htaccess корректно снимает этот префикс перед поиском файла.
+
+Перезапустите Open Server Panel. Убедитесь, что для проекта включены Apache и PHP-8.5, а также запущена MariaDB-11.8.
+
+4. КАК ОТКРЫВАТЬ СТРАНИЦЫ
+
+Главная страница:
+http://volcomsys-redesign.local/public/html/index.html
+
+Примеры остальных адресов:
+http://volcomsys-redesign.local/public/html/about.html
+http://volcomsys-redesign.local/public/html/services.html
+http://volcomsys-redesign.local/public/html/tariffs.html
+http://volcomsys-redesign.local/public/php/contacts.php
+http://volcomsys-redesign.local/public/php/account.php
+http://volcomsys-redesign.local/public/php/login.php
+http://volcomsys-redesign.local/public/php/register.php
+
+Стили, скрипты и изображения также подключаются по полным путям /public/css/, /public/js/ и /public/images/.
+Корневой адрес http://volcomsys-redesign.local/ тоже оставлен рабочим как удобная точка входа. Основные ссылки внутри сайта ведут на полные /public/... адреса.
+
+5. БАЗА ДАННЫХ
+
+Откройте phpMyAdmin для MariaDB-11.8 и проверьте базу volcomsys_fresh. Если база ещё не создана, импортируйте database\schema.sql на главной странице сервера phpMyAdmin. Схема создаёт таблицы users, service_requests и password_reset_tokens. Старую базу volcomsys не удаляйте.
+
+Настройки подключения находятся в app\config\app.php:
+- DB_HOST = MariaDB-11.8
+- DB_PORT = 3306
+- DB_NAME = volcomsys_fresh
+- DB_USER = root
+- DB_PASS = пустая строка (только если у root действительно нет пароля).
+
+Проверка веб-PHP и базы:
+http://volcomsys-redesign.local/public/php/_check-runtime.php
+Ожидаемый результат: pdo_mysql: OK и DATABASE CONNECTION OK. После успешной проверки удалите временный файл public\php\_check-runtime.php.
+
+6. ЧТО НУЖНО НАСТРОИТЬ ОТДЕЛЬНО
+
+Настройки подключения к MariaDB и SMTP восстановлены из исходного архива в app\config\app.php. Для базы используется volcomsys_fresh, пользователь root, пустой пароль (как в исходной локальной конфигурации). Для почты восстановлены исходные параметры Яндекс.Почты. Отправку писем нужно проверить на своём компьютере через OpenServer: доступность почтового сервера и действительность пароля из архива нельзя подтвердить без запуска проекта в вашей сети.
+
+В исходнике не было задано пароля администратора (ADMIN_PASSWORD_HASH был пустым), поэтому для этой сборки создан новый временный пароль администратора. Логин: admin. Временный пароль указан в сообщении с архивом; после первого входа замени его на свой. Хеш пароля хранится в app\config\app.php.
+
+7. ПРОВЕРКА САЙТА
+
+После запуска Open Server откройте главную страницу из пункта 4. Затем перейдите через меню в разделы сайта, откройте контакты и личный кабинет. Проверьте регистрацию только на вымышленных тестовых данных.
+
+Если адрес не открывается, сначала проверьте, что Open Server запущен, выбран Apache, а в VS Code открыт именно корень проекта с файлом .osp\project.ini.

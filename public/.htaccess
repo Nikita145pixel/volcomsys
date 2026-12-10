@@ -1,0 +1,31 @@
+Options -Indexes -MultiViews
+RewriteEngine On
+
+# Поддержка полных ссылок проекта, начинающихся с /public/.
+# web_root Open Server остаётся папкой public, поэтому префикс снимается
+# только для фактических публичных каталогов и не меняет расположение файлов.
+RewriteRule ^public/(css|js|images|image|html|php)(/.*)?$ $1$2 [END,NC]
+
+# Не разрешаем открывать исходные папки с HTML/PHP напрямую.
+RewriteRule ^(?:php|html)(?:/|$) - [F,END,NC]
+
+# Главная страница должна обрабатываться раньше проверки физического каталога public/.
+RewriteRule ^$ html/index.html [END]
+
+# Административная панель: /admin и /admin/*.php.
+RewriteRule ^admin/?$ php/admin/index.php [END,NC]
+RewriteRule ^admin/(.+)$ php/admin/$1 [END,NC]
+
+# Публичные маршруты. Файлы физически хранятся в html/ и php/.
+RewriteRule ^([^/]+\.html)$ html/$1 [END,NC]
+RewriteRule ^([^/]+\.php)$ php/$1 [END,NC]
+
+# Остальные существующие ресурсы (CSS, JS, изображения) отдаются напрямую.
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [END]
+
+<IfModule mod_headers.c>
+ Header always set X-Content-Type-Options "nosniff"
+ Header always set Referrer-Policy "strict-origin-when-cross-origin"
+ Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

@@ -1,0 +1,498 @@
+/* One shared header system for every public page. Loaded last in the cascade. */
+:root {
+  --vks-header-height: 82px;
+  --vks-header-ink: #153653;
+  --vks-header-blue: #14598f;
+  --vks-header-border: rgba(18, 57, 91, .10);
+  --vks-header-shadow: 0 8px 26px rgba(9, 43, 76, .11);
+}
+
+.site-header {
+  box-sizing: border-box !important;
+  position: sticky !important;
+  inset-block-start: 0 !important;
+  z-index: 1000 !important;
+  display: block !important;
+  width: 100% !important;
+  min-height: var(--vks-header-height) !important;
+  margin-block-end: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  color: var(--vks-header-ink) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-block-end: 1px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease, backdrop-filter .22s ease !important;
+}
+
+/* Hero pages place the same header over the top of their hero. */
+body[data-page-hero] .site-header,
+body.page-reference-home .site-header {
+  margin-block-end: calc(-1 * var(--vks-header-height)) !important;
+}
+
+.site-header.is-scrolled {
+  color: var(--vks-header-ink) !important;
+  background: rgba(255, 255, 255, .975) !important;
+  border-block-end: 1px solid var(--vks-header-border) !important;
+  box-shadow: var(--vks-header-shadow) !important;
+  -webkit-backdrop-filter: saturate(150%) blur(14px) !important;
+  backdrop-filter: saturate(150%) blur(14px) !important;
+}
+
+.site-header .header-main {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(155px, 205px) minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: clamp(12px, 1.5vw, 22px) !important;
+  box-sizing: border-box !important;
+  width: min(calc(100% - 44px), 1320px) !important;
+  min-height: var(--vks-header-height) !important;
+  margin-inline: auto !important;
+  padding: 8px 0 !important;
+}
+
+.site-header .brand {
+  display: flex !important;
+  align-items: center !important;
+  justify-self: start !important;
+  width: 100% !important;
+  max-width: 205px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 0 !important;
+}
+
+.site-header .brand-logo {
+  display: block !important;
+  width: 100% !important;
+  max-width: 205px !important;
+  max-height: 58px !important;
+  height: auto !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  filter: none !important;
+}
+
+.site-header .main-nav {
+  position: static !important;
+  display: block !important;
+  justify-self: stretch !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.site-header .main-nav .nav-inner {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(11px, 1.35vw, 22px) !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.site-header .main-nav .nav-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 2px !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--vks-header-ink) !important;
+  font-size: clamp(11px, .88vw, 13px) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0 !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  white-space: nowrap !important;
+  transition: color .18s ease, border-color .18s ease !important;
+}
+
+.site-header .main-nav .nav-link:hover,
+.site-header .main-nav .nav-link.active,
+.site-header .main-nav .nav-link[aria-current="page"] {
+  color: var(--vks-header-blue) !important;
+  border-bottom-color: #5b9bce !important;
+  background: transparent !important;
+}
+
+.site-header .header-right {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
+
+.site-header .search-link {
+  display: inline-grid !important;
+  place-items: center !important;
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: var(--vks-header-ink) !important;
+  cursor: pointer !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  box-shadow: none !important;
+}
+
+.site-header .search-link:hover,
+.site-header .search-link[aria-expanded="true"] {
+  background: rgba(236, 244, 250, .88) !important;
+  border-color: #d7e5ef !important;
+}
+
+.site-header .search-link svg {
+  display: block !important;
+  width: 21px !important;
+  height: 21px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.site-header .account-link,
+.site-header .header-logout-form .account-link,
+.site-header .logout-form .account-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  padding: 0 15px !important;
+  border: 1px solid #dce7f1 !important;
+  border-radius: 999px !important;
+  background: #f7faff !important;
+  color: #123b60 !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+
+.site-header .account-link:hover,
+.site-header .header-logout-form .account-link:hover,
+.site-header .logout-form .account-link:hover {
+  border-color: #bfd2e4 !important;
+  background: #edf5fc !important;
+  color: #0b4f82 !important;
+}
+
+.site-header .account-symbol,
+.site-header .account-link svg {
+  display: inline-flex !important;
+  width: 17px !important;
+  height: 17px !important;
+  flex: 0 0 17px !important;
+}
+
+.site-header .account-symbol svg,
+.site-header .account-link svg {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.site-header .header-logout-form,
+.site-header .logout-form {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+}
+
+.site-header .menu-toggle {
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border: 1px solid #dce7f1 !important;
+  border-radius: 999px !important;
+  background: #f7faff !important;
+  color: #153b5c !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  cursor: pointer !important;
+}
+
+.site-header .menu-icon {
+  display: grid !important;
+  width: 15px !important;
+  flex: 0 0 15px !important;
+  gap: 3px !important;
+}
+
+.site-header .menu-icon i {
+  display: block !important;
+  width: 15px !important;
+  height: 1.5px !important;
+  border-radius: 2px !important;
+  background: currentColor !important;
+  transition: transform .18s ease, opacity .18s ease !important;
+}
+
+.site-header .menu-toggle[aria-expanded="true"] .menu-icon i:first-child { transform: translateY(4.5px) rotate(45deg) !important; }
+.site-header .menu-toggle[aria-expanded="true"] .menu-icon i:nth-child(2) { opacity: 0 !important; }
+.site-header .menu-toggle[aria-expanded="true"] .menu-icon i:last-child { transform: translateY(-4.5px) rotate(-45deg) !important; }
+
+.site-header .mobile-nav {
+  position: absolute !important;
+  inset: auto 0 auto 0 !important;
+  top: calc(100% - 1px) !important;
+  z-index: 1001 !important;
+  display: none !important;
+  grid-column: 1 / -1 !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 5px 9px !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 14px 18px 17px !important;
+  border: 1px solid #e3ebf2 !important;
+  border-top: 1px solid #e3ebf2 !important;
+  border-radius: 0 0 15px 15px !important;
+  background: rgba(255, 255, 255, .99) !important;
+  box-shadow: 0 16px 30px rgba(8, 46, 82, .13) !important;
+}
+
+.site-header .mobile-nav.open { display: grid !important; }
+.site-header .mobile-nav .nav-link {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-height: 42px !important;
+  margin: 0 !important;
+  padding: 8px 11px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: #183b5d !important;
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+  text-decoration: none !important;
+  white-space: normal !important;
+}
+.site-header .mobile-nav .nav-link:hover,
+.site-header .mobile-nav .nav-link.active,
+.site-header .mobile-nav .nav-link[aria-current="page"] { background: #eff5fb !important; color: #0b4c82 !important; }
+
+/* Search popover stays anchored to the same header control on every page. */
+.site-header .header-search-popover {
+  position: absolute !important;
+  top: calc(100% + 13px) !important;
+  right: 0 !important;
+  z-index: 1102 !important;
+}
+
+/* Over a dark hero, only the unscrolled navigation uses the light logo/controls. */
+body[data-page-hero] .site-header:not(.is-scrolled) .main-nav .nav-link,
+body.page-reference-home .site-header:not(.is-scrolled) .main-nav .nav-link,
+body[data-page-hero] .site-header:not(.is-scrolled) .main-nav .nav-link:hover,
+body.page-reference-home .site-header:not(.is-scrolled) .main-nav .nav-link:hover,
+body[data-page-hero] .site-header:not(.is-scrolled) .main-nav .nav-link.active,
+body.page-reference-home .site-header:not(.is-scrolled) .main-nav .nav-link.active {
+  color: #fff !important;
+  border-bottom-color: transparent !important;
+  background: transparent !important;
+  text-shadow: 0 1px 5px rgba(0, 25, 50, .30) !important;
+}
+
+body[data-page-hero] .site-header:not(.is-scrolled) .search-link,
+body.page-reference-home .site-header:not(.is-scrolled) .search-link {
+  color: #fff !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+body[data-page-hero] .site-header:not(.is-scrolled) .menu-toggle,
+body.page-reference-home .site-header:not(.is-scrolled) .menu-toggle {
+  color: #fff !important;
+  background: rgba(255, 255, 255, .12) !important;
+  border-color: rgba(255, 255, 255, .34) !important;
+}
+
+/* The scrolled state is identical whether the page began with a photo hero or not. */
+.site-header.is-scrolled .main-nav .nav-link,
+.site-header.is-scrolled .main-nav .nav-link:hover,
+.site-header.is-scrolled .main-nav .nav-link.active,
+.site-header.is-scrolled .main-nav .nav-link[aria-current="page"] {
+  color: #153653 !important;
+  border-bottom-color: transparent !important;
+  background: transparent !important;
+  text-shadow: none !important;
+}
+.site-header.is-scrolled .main-nav .nav-link:hover,
+.site-header.is-scrolled .main-nav .nav-link.active,
+.site-header.is-scrolled .main-nav .nav-link[aria-current="page"] { color: #14598f !important; }
+.site-header.is-scrolled .search-link { color: #153653 !important; background: #f2f6fa !important; border-color: transparent !important; }
+.site-header.is-scrolled .menu-toggle { color: #153653 !important; background: #f7faff !important; border-color: #dce7f1 !important; }
+
+@media (max-width: 1180px) {
+  .site-header .header-main { grid-template-columns: minmax(145px, 180px) minmax(0, 1fr) !important; }
+  .site-header .main-nav { display: none !important; }
+  .site-header .header-right { grid-column: 2; grid-row: 1; }
+  .site-header .menu-toggle { display: inline-flex !important; }
+  .site-header .brand { max-width: 180px !important; }
+  .site-header .brand-logo { max-width: 180px !important; }
+}
+
+@media (max-width: 700px) {
+  :root { --vks-header-height: 68px; }
+  .site-header,
+  body.page-reference-home .site-header,
+  body[data-page-hero] .site-header { min-height: 68px !important; }
+  .site-header .header-main {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 8px !important;
+    width: min(calc(100% - 32px), 1320px) !important;
+    min-height: 68px !important;
+    padding-block: 6px !important;
+  }
+  .site-header .brand { max-width: 156px !important; }
+  .site-header .brand-logo { max-width: 156px !important; max-height: 46px !important; }
+  .site-header .header-right { grid-column: 2; grid-row: 1; gap: 6px !important; }
+  .site-header .search-link { width: 36px !important; height: 36px !important; flex-basis: 36px !important; min-width: 36px !important; }
+  .site-header .account-link { min-height: 36px !important; padding-inline: 9px !important; font-size: 11px !important; }
+  .site-header .menu-toggle { min-height: 36px !important; min-width: 36px !important; padding-inline: 9px !important; font-size: 11px !important; }
+  .site-header .mobile-nav { padding: 12px 14px 15px !important; }
+  body[data-page-hero] .site-header,
+  body.page-reference-home .site-header { margin-block-end: -68px !important; }
+}
+
+@media (max-width: 420px) {
+  .site-header .header-main { width: min(calc(100% - 24px), 1320px) !important; }
+  .site-header .brand { max-width: 132px !important; }
+  .site-header .brand-logo { max-width: 132px !important; max-height: 42px !important; }
+  .site-header .account-label { display: none !important; }
+  .site-header .account-link { width: 36px !important; min-width: 36px !important; padding: 0 !important; }
+  .site-header .account-symbol,
+  .site-header .account-link svg { width: 16px !important; height: 16px !important; flex-basis: 16px !important; }
+  .site-header .menu-toggle-label { font-size: 10px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header * { transition: none !important; }
+}
+
+/* Final geometry lock: neutralize legacy 80px nav-inner declarations from older stylesheets. */
+.site-header {
+  height: var(--vks-header-height) !important;
+  min-height: var(--vks-header-height) !important;
+}
+.site-header .header-main {
+  height: calc(var(--vks-header-height) - 1px) !important;
+  min-height: calc(var(--vks-header-height) - 1px) !important;
+  max-height: calc(var(--vks-header-height) - 1px) !important;
+}
+.site-header .main-nav,
+.site-header .main-nav .nav-inner {
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: 44px !important;
+  align-self: center !important;
+}
+.site-header .main-nav .nav-inner {
+  overflow: visible !important;
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    height: 68px !important;
+    min-height: 68px !important;
+  }
+  .site-header .header-main {
+    height: 67px !important;
+    min-height: 67px !important;
+    max-height: 67px !important;
+  }
+}
+
+/* Match the scrolled glass surface exactly on hero and non-hero pages. */
+body[data-page-hero] .site-header.is-scrolled,
+body.page-reference-home .site-header.is-scrolled {
+  background: rgba(255, 255, 255, .976) !important;
+  border-block-end: 1px solid var(--vks-header-border) !important;
+  box-shadow: var(--vks-header-shadow) !important;
+  -webkit-backdrop-filter: saturate(150%) blur(14px) !important;
+  backdrop-filter: saturate(150%) blur(14px) !important;
+}
+
+/* Hero pages must switch to the exact same dark controls after scrolling. */
+body[data-page-hero] .site-header.is-scrolled .main-nav .nav-link,
+body[data-page-hero] .site-header.is-scrolled .main-nav .nav-link:hover,
+body[data-page-hero] .site-header.is-scrolled .main-nav .nav-link.active,
+body[data-page-hero] .site-header.is-scrolled .main-nav .nav-link[aria-current="page"],
+body.page-reference-home .site-header.is-scrolled .main-nav .nav-link,
+body.page-reference-home .site-header.is-scrolled .main-nav .nav-link:hover,
+body.page-reference-home .site-header.is-scrolled .main-nav .nav-link.active,
+body.page-reference-home .site-header.is-scrolled .main-nav .nav-link[aria-current="page"] {
+  color: #153653 !important;
+  border-bottom-color: transparent !important;
+  background: transparent !important;
+  text-shadow: none !important;
+}
+body[data-page-hero] .site-header.is-scrolled .main-nav .nav-link:hover,
+body[data-page-hero] .site-header.is-scrolled .main-nav .nav-link.active,
+body[data-page-hero] .site-header.is-scrolled .main-nav .nav-link[aria-current="page"],
+body.page-reference-home .site-header.is-scrolled .main-nav .nav-link:hover,
+body.page-reference-home .site-header.is-scrolled .main-nav .nav-link.active,
+body.page-reference-home .site-header.is-scrolled .main-nav .nav-link[aria-current="page"] {
+  color: #14598f !important;
+}
+body[data-page-hero] .site-header.is-scrolled .search-link,
+body.page-reference-home .site-header.is-scrolled .search-link {
+  color: #153653 !important;
+  background: #f2f6fa !important;
+  border-color: transparent !important;
+}
+body[data-page-hero] .site-header.is-scrolled .menu-toggle,
+body.page-reference-home .site-header.is-scrolled .menu-toggle {
+  color: #153653 !important;
+  background: #f7faff !important;
+  border-color: #dce7f1 !important;
+}

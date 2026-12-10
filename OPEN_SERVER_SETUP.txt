@@ -1,0 +1,31 @@
+OPEN SERVER PANEL 6.5.1 — ПАМЯТКА ПО ЗАПУСКУ VOLCOMSYS
+
+1. Рабочая папка проекта: C:\OSPanel\home\volcomsys-redesign\
+   В корне должны находиться .osp, app, database, public, storage, tests, vendor и composer.json.
+
+2. Откройте эту же папку в Visual Studio Code: File → Open Folder.
+   Не открывайте только public или отдельный HTML-файл как самостоятельный проект.
+
+3. В .osp\project.ini должны оставаться Apache, PHP-8.5 и:
+   web_root = {base_dir}\public
+   Домен: volcomsys-redesign.local.
+
+4. Включите Apache и PHP-8.5, запустите MariaDB-11.8, затем перезапустите Open Server Panel.
+   Для правил .htaccess нужен Apache с mod_rewrite.
+
+5. Главная страница с полным путём:
+   http://volcomsys-redesign.local/public/html/index.html
+   Допускается также корневой адрес:
+   http://volcomsys-redesign.local/
+
+6. Внутренние страницы расположены по /public/html/, PHP-страницы и обработчики — по /public/php/, стили — по /public/css/, скрипты — по /public/js/, изображения — по /public/images/.
+   Правило в public/.htaccess убирает префикс /public только для перечисленных публичных каталогов. web_root менять не нужно.
+
+7. Проверка PHP и базы:
+   http://volcomsys-redesign.local/public/php/_check-runtime.php
+
+8. База: volcomsys_fresh. При необходимости импортируйте database\schema.sql через phpMyAdmin. Не удаляйте старую базу volcomsys.
+
+9. Не используйте Go Live / Live Server в VS Code для запуска PHP. VS Code нужен для редактирования, сайт открывается в браузере через домен Open Server.
+
+10. SMTP-параметры Яндекс.Почты восстановлены в app\config\app.php. Проверить отправку можно через локальную страницу public/php/mail-test.php после запуска OpenServer. Если сервер отклоняет пароль, создай новый пароль приложения в Яндекс ID и замени только SMTP_PASS.

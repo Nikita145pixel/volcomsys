@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Карта плановых и аварийных работ на сетях водоснабжения и водоотведения в Тольятти.">
+  <link rel="icon" type="image/png" href="/public/images/favicon-rks-512.png">
+  <title>Отключения воды — Волжские коммунальные системы</title>
+  <link rel="stylesheet" href="/public/css/style.css"><link rel="stylesheet" href="/public/css/redesign.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="/public/css/enhancements.css">
+<link rel="stylesheet" href="/public/css/reference.css">
+  <link rel="stylesheet" href="/public/css/site-refinement.css?v=20261209e">
+<link rel="stylesheet" href="/public/css/page-hero-themes.css?v=20261209c">
+    <link rel="stylesheet" href="/public/css/header-consistency.css?v=20261209f">
+</head>
+<body class="page-outages" data-page-hero="outages">
+<header class="site-header"><div class="container header-main"><a class="brand" href="/public/html/index.html" aria-label="Волжские коммунальные системы — на главную"><img class="brand-logo" src="/public/images/rks-volcomsys-logo-light.png" alt="Волжские коммунальные системы" width="1400" height="376" srcset="/public/images/rks-volcomsys-logo-light-display-230.png 230w, /public/images/rks-volcomsys-logo-light-display-460.png 460w, /public/images/rks-volcomsys-logo-light.png 1400w" sizes="(max-width: 700px) 168px, 230px"></a><nav class="main-nav" aria-label="Основная навигация"><div class="nav-inner"><a class="nav-link" href="/public/html/index.html">Главная</a><a class="nav-link " href="/public/html/about.html">О компании</a><a class="nav-link " href="/public/html/subscribers.html">Абонентам</a><a class="nav-link active" href="/public/html/outages.html">Отключения</a><a class="nav-link " href="/public/html/tariffs.html">Тарифы</a><a class="nav-link " href="/public/html/services.html">Услуги</a><a class="nav-link " href="/public/html/news.html">Новости</a><a class="nav-link " href="/public/html/documents.html">Документы</a><a class="nav-link " href="/public/php/contacts.php">Контакты</a><a class="nav-link" href="/public/html/sections.html">Все разделы</a></div></nav><div class="header-right"><button class="search-link" type="button" aria-label="Открыть поиск по сайту" aria-expanded="false" aria-controls="site-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><a class="account-link" href="/public/php/account.php" aria-label="Личный кабинет"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 20c.7-3.4 3.2-5.2 7.5-5.2s6.8 1.8 7.5 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Личный кабинет</span><span class="account-short">ЛК</span></a><button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false"><i></i><i></i><i></i></button></div></div><div class="site-search" id="site-search" hidden>
+      <form class="site-search-form" role="search" autocomplete="off">
+        <label class="visually-hidden" for="site-search-input">Поиск по разделам сайта</label>
+        <input id="site-search-input" type="search" placeholder="Что вы хотите найти?" autocomplete="off">
+        <button type="submit">Найти</button>
+      </form>
+      <div class="site-search-results" aria-live="polite"><p>Введите название услуги или раздела.</p></div>
+    </div><div class="mobile-nav"><a class="nav-link" href="/public/html/index.html">Главная</a><a class="nav-link " href="/public/html/about.html">О компании</a><a class="nav-link " href="/public/html/subscribers.html">Абонентам</a><a class="nav-link active" href="/public/html/outages.html">Отключения</a><a class="nav-link " href="/public/html/tariffs.html">Тарифы</a><a class="nav-link " href="/public/html/services.html">Услуги</a><a class="nav-link " href="/public/html/news.html">Новости</a><a class="nav-link " href="/public/html/documents.html">Документы</a><a class="nav-link " href="/public/php/contacts.php">Контакты</a><a class="nav-link" href="/public/html/sections.html">Все разделы</a></div></header>
+<main>
+<section class="page-hero outage-page-hero"><div class="container"><div class="breadcrumbs"><a href="/public/html/index.html">Главная</a><span>/</span><a href="/public/html/subscribers.html">Абонентам</a><span>/</span><span>Отключения</span></div><span class="eyebrow">ИНФОРМАЦИЯ ДЛЯ ЖИТЕЛЕЙ</span><h1>Плановые и аварийные работы</h1><p>Посмотрите опубликованные адреса отключений и ремонтных работ на карте Тольятти. Данные в этом разделе публикуются после проверки ответственным сотрудником.</p></div></section>
+<section class="page-content outage-content"><div class="container">
+  <div class="outage-topline"><div><span class="eyebrow">КАРТА РАБОТ</span><h2>Что происходит в вашем районе</h2><p>Выберите запись в списке или нажмите на метку, чтобы увидеть подробности.</p></div><a class="text-link" href="https://volcomsys.ru/dish" target="_blank" rel="noopener">Все официальные уведомления РКС ↗</a></div>
+  <div class="outage-notice" role="note"><span class="outage-notice-icon">i</span><p><strong>Важно.</strong> Карта отображает записи, внесённые в реестр этого сайта. Она не подключена напрямую к диспетчерской РКС. Для самой свежей официальной информации используйте <a href="https://volcomsys.ru/dish" target="_blank" rel="noopener">раздел «Отключения» на volcomsys.ru</a> или звоните в диспетчерскую.</p></div>
+  <div class="outage-toolbar">
+    <label class="outage-search-label">Поиск по адресу<input type="search" id="outage-search" placeholder="Например, улица Матросова" autocomplete="off"></label>
+    <label>Район<select id="outage-district"><option value="">Все районы</option><option>Центральный район</option><option>Комсомольский район</option></select></label>
+    <label>Статус<select id="outage-status"><option value="active">Действующие</option><option value="planned">Запланированные</option><option value="all">Все записи</option><option value="completed">Завершённые</option></select></label>
+  </div>
+  <div class="outage-workspace">
+    <div class="outage-map-wrap"><div class="outage-map-heading"><strong>Тольятти</strong><span id="outage-updated">Загрузка данных…</span></div><div id="outage-map" class="outage-map" role="application" aria-label="Интерактивная карта отключений в Тольятти"></div><div class="outage-map-legend"><span><i class="legend-dot dot-active"></i>Идут работы</span><span><i class="legend-dot dot-planned"></i>Запланировано</span><span><i class="legend-dot dot-completed"></i>Завершено</span></div></div>
+    <aside class="outage-list-panel"><div class="outage-list-heading"><div><span class="eyebrow">ОБЪЯВЛЕНИЯ</span><h2>Список работ</h2></div><span class="outage-count" id="outage-count">0</span></div><div id="outage-list" class="outage-list" aria-live="polite"><div class="outage-empty"><strong>Получаем записи</strong><p>Список появится после загрузки данных.</p></div></div><div class="outage-list-foot"><span>Аварийная служба</span><a href="tel:+78482557095">+7 (8482) 55-70-95</a><a href="tel:+78482558035">+7 (8482) 55-80-35</a></div></aside>
+  </div>
+  <div class="outage-bottom-grid"><article class="service-note-card"><span class="eyebrow">ЦЕНТРАЛЬНЫЙ И КОМСОМОЛЬСКИЙ РАЙОНЫ</span><h3>Нет воды по вашему адресу?</h3><p>Проверьте официальные сообщения РКС. При аварийной ситуации свяжитесь с диспетчерской — карта может обновляться с задержкой.</p><a class="text-link" href="https://volcomsys.ru/dish" target="_blank" rel="noopener">Проверить публикации РКС ↗</a></article><article class="service-note-card"><span class="eyebrow">ОБРАТНАЯ СВЯЗЬ</span><h3>Сообщить о проблеме</h3><p>Можно отправить обращение через сайт и сохранить номер для последующей проверки статуса.</p><a class="text-link" href="/public/php/contacts.php#feedback">Оставить обращение →</a></article></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container footer-grid">
+  <div class="footer-brand"><a class="brand brand-light" href="/public/html/index.html"><img class="brand-logo" src="/public/images/rks-volcomsys-logo-light.png" width="1400" height="376" alt="Волжские коммунальные системы" srcset="/public/images/rks-volcomsys-logo-light-display-230.png 230w, /public/images/rks-volcomsys-logo-light-display-460.png 460w, /public/images/rks-volcomsys-logo-light.png 1400w" sizes="(max-width: 700px) 168px, 230px"></a>
+  <p>Водоснабжение и водоотведение в Тольятти.</p></div>
+  <div><h3>Разделы</h3><a href="/public/html/about.html">О компании</a><a href="/public/html/subscribers.html">Абонентам</a><a href="/public/html/services.html">Услуги</a><a href="/public/html/news.html">Новости</a><a href="/public/html/outages.html">Отключения</a><a href="/public/php/track-request.php">Статус обращения</a></div>
+  <div><h3>Контакты</h3><p>445007, Самарская область,<br>г. Тольятти, б-р 50 лет Октября, 50</p><a href="tel:+78482790370">+7 (8482) 79-03-70</a><a href="mailto:info@volcomsys.ru">info@volcomsys.ru</a></div>
+  <div><h3>Аварийная служба</h3><a href="tel:+78482557095">+7 (8482) 55-70-95</a><a href="tel:+78482558035">+7 (8482) 55-80-35</a><p class="footer-note">Информация и контакты приведены по материалам официального сайта.</p></div>
+</div><div class="container footer-bottom"><span>© ООО «Волжские коммунальные системы»</span><a href="/public/html/documents.html">Документы</a></div></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script><script src="/public/js/portal-tools.js" defer></script><script src="/public/js/main.js" defer></script>
+<script src="/public/js/site-ui.js?v=20261209b" defer></script>
+</body></html>

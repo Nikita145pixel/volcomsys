@@ -1,0 +1,8 @@
+/vendor/
+/storage/logs/*.log
+.DS_Store
+Thumbs.db
+
+# Local-only secrets and credentials
+/app/config/app.local.php
+/app/config/app.php

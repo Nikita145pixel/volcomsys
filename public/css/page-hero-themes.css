@@ -1,0 +1,84 @@
+/* Calm branded placeholder for all inner-page banners.
+   The home page does not use data-page-hero and keeps its original panorama. */
+body[data-page-hero] .page-hero {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+  min-height: 250px;
+  padding: clamp(36px, 4.2vw, 54px) 0 clamp(38px, 4.5vw, 58px) !important;
+  background: #0a4776 !important;
+  color: #fff !important;
+}
+body[data-page-hero] .page-hero::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -2 !important;
+  background-image: url("/public/images/page-hero-placeholder.svg") !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-position: center 54% !important;
+  transform: none !important;
+  filter: none !important;
+  image-rendering: auto;
+  backface-visibility: hidden;
+}
+body[data-page-hero] .page-hero::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  background: linear-gradient(90deg, rgba(4, 33, 63, .28) 0%, rgba(4, 42, 75, .12) 48%, rgba(4, 42, 75, .04) 100%) !important;
+  pointer-events: none;
+}
+body[data-page-hero] .page-hero > .container { position: relative; z-index: 1; }
+body[data-page-hero] .page-hero .breadcrumbs,
+body[data-page-hero] .page-hero .breadcrumbs a { color: rgba(255,255,255,.82) !important; }
+body[data-page-hero] .page-hero .breadcrumbs a:hover { color: #fff !important; }
+body[data-page-hero] .page-hero .eyebrow { color: rgba(255,255,255,.82) !important; }
+body[data-page-hero] .page-hero h1 { color: #fff !important; text-shadow: 0 2px 18px rgba(0,0,0,.14); }
+body[data-page-hero] .page-hero p { color: rgba(255,255,255,.93) !important; }
+
+@media (max-width: 760px) {
+  body[data-page-hero] .page-hero { min-height: 220px; padding: 32px 0 38px !important; }
+  body[data-page-hero] .page-hero::before { background-position: 63% center !important; }
+  body[data-page-hero] .page-hero::after {
+    background: linear-gradient(90deg, rgba(4, 33, 63, .34) 0%, rgba(4, 42, 75, .18) 72%, rgba(4, 42, 75, .08) 100%) !important;
+  }
+}
+@media (max-width: 480px) {
+  body[data-page-hero] .page-hero { min-height: 205px; padding: 28px 0 32px !important; }
+  body[data-page-hero] .page-hero h1 { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page-hero] .page-hero::before { transform: none; }
+}
+
+
+/* Taller inner-page banner so the blue water visual has more presence. */
+body[data-page-hero] .page-hero {
+  box-sizing: border-box !important;
+  min-height: 350px !important;
+  padding: clamp(116px, 10vw, 136px) 0 62px !important;
+  display: flex;
+  align-items: flex-end;
+}
+body[data-page-hero] .page-hero > .container {
+  width: min(calc(100% - 44px), 1320px);
+  margin-inline: auto;
+}
+@media (max-width: 760px) {
+  body[data-page-hero] .page-hero {
+    min-height: 310px !important;
+    padding: 104px 0 42px !important;
+  }
+  body[data-page-hero] .page-hero > .container {
+    width: min(calc(100% - 32px), 1320px);
+  }
+}
+@media (max-width: 480px) {
+  body[data-page-hero] .page-hero {
+    min-height: 290px !important;
+    padding: 96px 0 36px !important;
+  }
+}

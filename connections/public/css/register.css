@@ -1,0 +1,8 @@
+@charset "UTF-8";
+/* Дополнительные правила только для страницы регистрации. Общие стили формы находятся в auth.css. */
+.page-register .auth-card { max-width: 700px; }
+.page-register .auth-form { gap: 17px; }
+.page-register [data-account-type-fields] { display: grid; gap: 15px; }
+.page-register [data-account-type-fields][hidden] { display: none !important; }
+.page-register .auth-form button[type="submit"] { width: 100%; }
+@media (max-width: 560px) { .page-register .auth-card { max-width: 100%; } }

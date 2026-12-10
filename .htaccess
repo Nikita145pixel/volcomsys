@@ -1,0 +1,9 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(app|database|storage|vendor|tests)(/|$) - [F,L,NC]
+RewriteRule ^(composer\.(json|lock)|README\.(md|txt)|CHANGELOG\.md|\.gitignore)$ - [F,L,NC]
+# Разрешаем прямые URL только для статических файлов из public.
+RewriteRule ^public/(?:css|js|images|image)(?:/|$) - [END,NC]
+# Исходники HTML/PHP и остальные внутренние файлы public напрямую недоступны.
+RewriteRule ^public/ - [F,L,NC]
+RewriteRule ^(.*)$ public/$1 [END]

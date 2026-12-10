@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 180" role="img" aria-labelledby="title desc">
+  <title id="title">Волжские коммунальные системы</title>
+  <desc id="desc">Фирменный знак с красной дугой и синим шевроном; название Волжские коммунальные системы, РКС Тольятти.</desc>
+  <g transform="translate(6 7) scale(.46)">
+    <path fill="#E31E2B" d="M27 280C9 251 0 218 0 183 0 82 80 0 180 0s180 82 180 183c0 35-9 68-27 97l-41-39c9-18 14-37 14-58 0-70-56-126-126-126S54 113 54 183c0 21 5 40 14 58z"/>
+    <path fill="#1B478F" d="M31 276 180 127l149 149-44 44-105-105L75 320z"/>
+    <path fill="#1B478F" d="m157 343 23-23 23 23-23 17z"/>
+  </g>
+  <g fill="#103F6C" font-family="Arial, Helvetica, sans-serif">
+    <text x="190" y="78" font-size="34" font-weight="700">Волжские</text>
+    <text x="190" y="119" font-size="34" font-weight="700">коммунальные системы</text>
+    <text x="192" y="151" font-size="15" font-weight="700" letter-spacing="3">РКС · ТОЛЬЯТТИ</text>
+  </g>
+</svg>

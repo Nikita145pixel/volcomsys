@@ -1,0 +1,111 @@
+/* Единная визуальная система ВКС: поверх прежних стилей, без изменения PHP-маршрутов. */
+:root{--brand-navy:#082d57;--brand-blue:#1765a6;--brand-blue-2:#2d7fc2;--brand-pale:#eef6ff;--brand-line:#dce8f4;--brand-text:#102d4f;--brand-muted:#5f748d;--brand-radius:16px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--brand-text);overflow-x:hidden}
+.container{width:min(calc(100% - 48px),1320px);margin-inline:auto}
+.site-header{position:relative;z-index:50;min-height:82px;background:#fff;border:0;box-shadow:0 3px 18px rgba(10,48,87,.055)}
+.header-main{display:grid;grid-template-columns:minmax(180px,226px) minmax(0,1fr) auto;align-items:center;gap:clamp(12px,2vw,28px);min-height:82px}
+.site-header .header-main:has(.logout-form){display:grid;grid-template-columns:minmax(180px,226px) minmax(0,1fr) auto;justify-content:initial}
+.brand{display:flex;align-items:center;max-width:226px;min-width:0;text-decoration:none}
+.brand-picture{display:block;width:100%;max-width:226px}
+.brand-logo{display:block;width:100%;height:auto;max-height:62px;object-fit:contain;object-position:left center}
+.main-nav{display:block;min-width:0;background:transparent}
+.nav-inner{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.45vw,23px);width:100%;padding:0}
+.nav-link{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 7px;border-radius:9px;background:transparent;color:#173452;font-size:clamp(12px,.95vw,14px);font-weight:600;white-space:nowrap;text-decoration:none;transition:color .2s ease,background .2s ease}
+.nav-link:hover{color:var(--brand-blue);background:#f1f7fd;text-decoration:none}
+.nav-link.active,.nav-link[aria-current=page]{color:#0a5797;background:#eaf4fd}
+.nav-link.active::after,.nav-link[aria-current=page]::after{display:none!important}
+.header-right{display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.4vw,19px);white-space:nowrap}
+.search-link{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;color:#153c64;text-decoration:none}
+.search-link svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.account-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 17px;border:1px solid #dce7f2;border-radius:30px;background:#f3f7fc;color:#123456;font-size:12px;font-weight:700;text-decoration:none;box-shadow:none}
+.account-link:hover{background:#e5f1fc;border-color:#c9dced;color:#0b5595;text-decoration:none}
+.account-symbol{display:inline-flex;width:17px;height:17px}
+.account-symbol svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.menu-toggle{display:none;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid #dce7f2;border-radius:24px;background:#fff;color:#153c64;font:inherit;font-size:13px;font-weight:650}
+.mobile-nav{display:none}
+/* Главная: стеклянный хедер над фотографией, читаемая навигация без полос и подчёркиваний. */
+.page-reference-home .site-header{position:absolute;inset:0 0 auto;background:linear-gradient(180deg,rgba(5,40,76,.38),rgba(5,40,76,0));box-shadow:none}
+.page-reference-home .header-main{min-height:82px}
+.page-reference-home .nav-link{color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.22)}
+.page-reference-home .nav-link:hover,.page-reference-home .nav-link.active{color:#fff;background:rgba(255,255,255,.16)}
+.page-reference-home .search-link{color:#fff}
+.page-reference-home .account-link{background:rgba(255,255,255,.9);border-color:rgba(255,255,255,.65);color:#12375e}
+.reference-hero{min-height:525px;padding-top:120px;padding-bottom:94px}
+.reference-hero h1{max-width:620px;font-size:clamp(37px,4.35vw,62px);line-height:1.06;letter-spacing:-.035em}
+.reference-hero-content p{max-width:440px;font-size:16px}
+.reference-hero-actions{gap:14px}
+.hero-action-tile{min-height:88px;border-radius:15px;box-shadow:0 8px 24px rgba(2,30,62,.16);transition:transform .2s ease,box-shadow .2s ease}
+.hero-action-tile:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(2,30,62,.2)}
+.reference-news-section{padding:30px 0 34px}
+.reference-news-layout{gap:36px}
+.reference-news-card{overflow:hidden;border-radius:13px;box-shadow:0 4px 15px rgba(14,54,96,.055);transition:transform .22s ease,box-shadow .22s ease}
+.reference-news-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(14,54,96,.1)}
+.reference-news-image{display:block;aspect-ratio:16/7.2;overflow:hidden;background:#e9f1f8}
+.reference-news-image img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.reference-news-card:hover .reference-news-image img{transform:scale(1.035)}
+.reference-quick-panel{border-radius:15px;box-shadow:0 7px 22px rgba(22,75,126,.07)}
+.reference-about-section{padding:38px 0 44px}
+.reference-video-feature{min-height:245px}
+.reference-services-section{padding:42px 0 56px}
+.reference-service-grid{gap:18px}
+.reference-service-grid>a{border-radius:14px;transition:transform .22s ease,box-shadow .22s ease}
+.reference-service-grid>a:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(14,54,96,.1)}
+.service-photo{height:150px}
+/* Общие элементы внутренних страниц. */
+.page-hero{padding:48px 0 54px}
+.page-content{padding-top:42px;padding-bottom:60px}
+.page-content .container,.page-hero .container{min-width:0}
+.page-content img{max-width:100%;height:auto}
+.section-photo-banner,.contact-photo-band,.side-note-photo,.gallery-card img,.news-list-thumb img,.video-poster img{object-fit:cover}
+.contact-card,.side-note,.info-card,.service-card,.document-card,.faq-item,.video-card,.gallery-card,.news-list-item,.account-panel{border-radius:15px}
+.btn,.btn-primary,.reference-blue-button,.reference-light-button{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover,.btn-primary:hover,.reference-blue-button:hover,.reference-light-button:hover{transform:translateY(-2px)}
+/* Центрированные формы входа, регистрации, восстановления и личного кабинета. */
+.auth-section{min-height:calc(100vh - 82px);display:flex;align-items:center;justify-content:center;padding:44px 0 62px;background:linear-gradient(135deg,rgba(235,245,255,.96),rgba(248,251,255,.98) 58%,rgba(228,240,252,.94)),url('https://volcomsys.ru/userfiles/%D0%A8%D0%BA%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D0%BA%D0%B8_%D1%8D%D0%BA%D1%81%D0%BA%D1%83%D1%80%D1%81%D0%B8%D1%8F_3.jpg') center/cover fixed}
+.auth-section>.container{width:min(calc(100% - 36px),1180px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.auth-brand{width:min(230px,70vw);margin:0 auto 25px;justify-content:center}
+.auth-brand .brand-logo{max-height:66px;object-position:center}
+.auth-card{width:min(100%,570px);margin:0 auto;padding:clamp(25px,4vw,38px);border:1px solid rgba(211,226,241,.95);border-radius:19px;background:rgba(255,255,255,.98);box-shadow:0 18px 48px rgba(13,54,96,.12)}
+.auth-card.wide{width:min(100%,1020px)}
+.auth-card h1{text-align:center;font-size:clamp(27px,3vw,34px);line-height:1.2;color:#092f59}
+.auth-card>.eyebrow,.auth-card>.auth-lead{text-align:center}
+.auth-lead{max-width:620px;margin:0 auto 23px;color:#60758d;line-height:1.6}
+.auth-form{width:100%;max-width:100%;gap:16px}
+.auth-form label,.demo-form label{display:flex;flex-direction:column;gap:7px;color:#24486d;font-size:13px;font-weight:650}
+.auth-form input,.auth-form select,.auth-form textarea,.demo-form input,.demo-form select,.demo-form textarea{width:100%;min-height:48px;border:1px solid #d3e1ef;border-radius:10px;background:#fbfdff;color:#123456;padding:12px 14px;font:inherit;font-size:15px;box-shadow:none;transition:border-color .18s ease,box-shadow .18s ease}
+.auth-form textarea,.demo-form textarea{min-height:125px;resize:vertical}
+.auth-form input:focus,.auth-form select:focus,.auth-form textarea:focus,.demo-form input:focus,.demo-form select:focus,.demo-form textarea:focus{outline:0;border-color:#438bc5;box-shadow:0 0 0 3px rgba(45,127,194,.13)}
+.auth-form button[type=submit],.demo-form button[type=submit]{min-height:48px;border-radius:25px;background:#0d5797}
+.auth-links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 22px;margin-top:22px}
+.auth-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.auth-choice>a{display:flex;flex-direction:column;gap:5px;padding:18px;border:1px solid #dce8f4;border-radius:13px;background:#f8fbff;color:#123456;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+.auth-choice>a:hover{background:#edf6ff;border-color:#bbd7ef;transform:translateY(-2px)}
+.auth-message,.auth-note{border-radius:11px;line-height:1.55}
+.account-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:22px 0}
+.account-summary>div{padding:15px;border:1px solid #e0eaf4;border-radius:12px;background:#f8fbff;min-width:0}
+.account-summary strong{overflow-wrap:anywhere}
+.account-panel{margin-top:20px;padding:22px;border:1px solid #e0eaf4;background:#fff;box-shadow:0 4px 16px rgba(18,64,108,.045)}
+.account-panel h2{text-align:center;margin:0 0 16px;color:#0a315f}
+/* Calculator / helper blocks. */
+.calculator-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.8fr);gap:24px;align-items:start;padding:clamp(20px,3vw,30px);border:1px solid #dce8f4;border-radius:17px;background:#f5f9fe;box-shadow:0 7px 22px rgba(18,64,108,.06)}
+.calculator-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.calculator-fields label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:650;color:#315574}
+.calculator-fields input{min-height:46px;padding:11px 13px;border:1px solid #d1e0ee;border-radius:9px;background:#fff;font:inherit}
+.calculator-result{padding:20px;border-radius:13px;background:#fff;border:1px solid #deebf6}
+.calculator-result dl{margin:0;display:grid;gap:10px}
+.calculator-result dl div{display:flex;justify-content:space-between;gap:12px;color:#4a6480;font-size:14px}
+.calculator-result dt,.calculator-result dd{margin:0}
+.calculator-result .total{padding-top:13px;border-top:1px solid #e2ebf3;color:#0b315c;font-size:18px;font-weight:750}
+/* Footer, spacing, accessibility. */
+.site-footer{margin-top:0;background:#082e59}
+.site-footer .brand-logo{object-position:left center}
+.scroll-reveal{opacity:0;transform:translateY(17px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
+:focus-visible{outline:3px solid rgba(35,124,194,.45);outline-offset:3px}
+@media(max-width:1120px){.header-main{grid-template-columns:minmax(165px,205px) 1fr auto;gap:14px}.brand,.brand-picture{max-width:205px}.nav-inner{gap:6px}.nav-link{font-size:12px;padding:0 5px}.header-right{gap:10px}.account-link{padding-inline:12px}}
+@media(max-width:960px){.site-header .header-main:has(.logout-form){grid-template-columns:minmax(140px,1fr) auto}.header-main{grid-template-columns:minmax(160px,1fr) auto;min-height:76px}.site-header{min-height:76px}.main-nav{display:none}.menu-toggle{display:inline-flex}.header-right{gap:14px}.mobile-nav{position:absolute;top:100%;left:0;right:0;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;padding:16px max(24px,calc((100vw - 760px)/2));background:#fff;border-top:1px solid #e8eef5;box-shadow:0 14px 22px rgba(8,44,82,.12)}.mobile-nav.open{display:grid}.mobile-nav .nav-link{justify-content:flex-start;min-height:42px;padding:0 12px;font-size:14px}.page-reference-home .mobile-nav{background:#0c3d6c;border-color:rgba(255,255,255,.15)}.page-reference-home .mobile-nav .nav-link{color:#fff}.page-reference-home .mobile-nav .nav-link.active{background:rgba(255,255,255,.16)}.reference-news-layout{grid-template-columns:minmax(0,1fr) 260px;gap:20px}.reference-news-grid{gap:12px}.reference-news-copy{padding:12px}.reference-quick-panel{padding:18px}}
+@media(max-width:720px){.site-header .header-main:has(.logout-form){grid-template-columns:minmax(130px,1fr) auto}.container{width:min(calc(100% - 32px),1320px)}.header-main{min-height:70px;grid-template-columns:minmax(130px,1fr) auto}.site-header{min-height:70px}.brand,.brand-picture{max-width:180px}.brand-logo{max-height:52px}.search-link{display:none}.account-link{min-height:38px;padding-inline:11px;font-size:11px}.menu-toggle{min-height:38px;padding-inline:12px}.page-reference-home .site-header{min-height:70px}.reference-hero{min-height:600px;padding-top:112px;padding-bottom:32px}.reference-hero-image{object-position:58% center}.reference-hero-shade{background:linear-gradient(90deg,rgba(4,40,78,.82),rgba(4,47,91,.5) 68%,rgba(4,47,91,.2)),linear-gradient(0deg,rgba(4,42,78,.48),transparent 65%)}.reference-hero h1{font-size:clamp(35px,9vw,48px)}.reference-hero-content p{max-width:390px;font-size:14px}.reference-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px}.hero-action-tile{min-height:76px;padding:11px 10px;justify-content:flex-start;gap:11px;font-size:12px}.tile-icon{width:31px;height:31px;flex:0 0 31px}.reference-hero-indicators{bottom:12px}.reference-news-layout{display:flex;flex-direction:column}.reference-news-grid{grid-template-columns:1fr;gap:12px}.reference-news-card{display:grid;grid-template-columns:36% minmax(0,1fr);min-height:145px}.reference-news-image{height:100%;aspect-ratio:auto}.reference-news-copy{padding:12px}.reference-news-copy h3{font-size:14px}.reference-news-copy p{font-size:12px}.reference-quick-panel{width:100%}.reference-about-layout{grid-template-columns:1fr;gap:20px}.reference-video-feature{min-height:210px}.reference-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.service-photo{height:120px}.page-hero{padding:34px 0 40px}.page-content{padding:30px 0 44px}.contact-cards,.video-grid,.gallery-grid{grid-template-columns:1fr}.news-list-item{grid-template-columns:100px minmax(0,1fr);gap:12px}.news-date{display:none}.news-list-thumb img{height:100px}.auth-section{min-height:calc(100vh - 70px);padding:28px 0 42px;background-attachment:scroll}.auth-section>.container{width:min(calc(100% - 28px),1180px)}.auth-card{padding:23px 19px}.auth-choice{grid-template-columns:1fr}.calculator-card{grid-template-columns:1fr}.calculator-fields{grid-template-columns:1fr}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.account-link{font-size:0;gap:0;width:40px;padding:0}.account-symbol{width:18px;height:18px}.menu-toggle{font-size:12px}.brand,.brand-picture{max-width:152px}.reference-hero{min-height:660px}.reference-hero-actions{margin-top:24px}.reference-news-card{grid-template-columns:34% minmax(0,1fr)}.reference-news-copy time{font-size:10px}.reference-news-copy h3{font-size:13px}.reference-news-copy p{display:none}.reference-service-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr}.auth-card h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-reveal{opacity:1;transform:none;transition:none}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

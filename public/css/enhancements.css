@@ -1,0 +1,237 @@
+@charset "UTF-8";
+/* Shared finishing layer. Keeps original templates, routes and form handlers intact. */
+:root {
+  --finish-blue: #1268ad;
+  --finish-blue-dark: #0a477e;
+  --finish-ink: #153b5b;
+  --finish-muted: #6b8090;
+  --finish-line: #dfe8ef;
+}
+html { scroll-behavior: smooth; scroll-padding-top: 18px; }
+body { overflow-x: clip; }
+
+/* Header and navigation: the same compact rhythm on every public page. */
+.site-header { z-index: 40; border: 0 !important; box-shadow: none !important; }
+.site-header .header-main {
+  display: flex; min-width: 0; min-height: 76px; flex-wrap: nowrap;
+  align-items: center; justify-content: space-between; gap: 8px clamp(8px, 1.2vw, 16px);
+}
+.site-header .brand { flex: 0 0 198px; min-width: 0; max-width: 198px; }
+.site-header .brand-logo { display: block; width: 198px; max-width: 100%; max-height: 56px; height: auto; object-fit: contain; }
+.site-header .main-nav { flex: 1 1 auto; min-width: 0; }
+.site-header .nav-inner { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 3px; }
+.site-header .nav-link {
+  min-height: 35px; padding: 0 8px; border-radius: 8px;
+  font-size: 11px; line-height: 1.2; white-space: nowrap;
+}
+.site-header .nav-link.active { background: #eaf3fb; color: var(--finish-blue-dark); }
+.site-header .nav-link.active::after { display: none !important; }
+.site-header .header-right { flex: 0 0 auto; min-width: 0; align-items: center; gap: 7px; }
+.site-header .account-link { min-height: 38px; padding: 0 12px; border-radius: 8px; font-size: 11px; box-shadow: none; }
+.site-header .menu-toggle { min-height: 38px; width: auto; padding: 0 12px; border: 1px solid #d8e4ed; border-radius: 8px; background: #f5f9fc; color: #164c78; font-size: 11px; }
+.site-header .mobile-nav { display: none; }
+.page-reference-home .site-header .nav-link.active { background: rgba(255,255,255,.2); color: #fff; }
+.page-reference-home .site-header .account-link { background: rgba(255,255,255,.94); color: #123b5a; }
+
+/* Buttons: shared height, weight and spacing prevent visual competition. */
+.btn,
+a.btn,
+button.btn,
+.reference-blue-button,
+.reference-light-button,
+.site-search-form button,
+.site-search-controls .btn,
+.auth-form button[type="submit"],
+.demo-form button[type="submit"] {
+  display: inline-flex; min-width: 0; min-height: 40px; max-width: 100%;
+  align-items: center; justify-content: center; gap: 7px;
+  padding: 9px 16px; border-radius: 8px;
+  font-family: inherit; font-size: 12px; font-weight: 650; line-height: 1.2;
+  text-align: center; text-decoration: none; white-space: normal;
+  box-shadow: none; transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.btn-primary { background: var(--finish-blue); }
+.btn-primary:hover { background: var(--finish-blue-dark); transform: translateY(-1px); }
+.btn-secondary { border: 1px solid #d7e3ec; background: #fff; color: #385d76; }
+.btn-secondary:hover { border-color: #a9c9dd; background: #f4f9fc; color: #174f79; }
+.reference-blue-button { min-height: 40px; padding-inline: 17px; border-radius: 8px; }
+.reference-light-button { min-height: 40px; padding-inline: 17px; border-radius: 8px; }
+.auth-form button[type="submit"], .demo-form button[type="submit"] { justify-self: start; min-width: 0; }
+.btn:disabled, .btn[disabled], button:disabled { opacity: .58; cursor: not-allowed; transform: none !important; }
+.form-actions, .button-row, .outage-admin-actions, .admin-toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.text-link { font-size: 12px; }
+
+/* Equal action tiles and card spacing. */
+.reference-hero-actions { gap: 11px; }
+.hero-action-tile { min-height: 78px; border-radius: 12px; font-size: 12px; }
+.reference-quick-panel > a:not(.panel-all-link) { min-height: 45px; }
+.tile-grid, .reference-service-grid, .reference-news-grid { align-items: stretch; }
+.info-tile, .reference-service-grid > a, .reference-news-card { min-width: 0; }
+.info-tile b, .reference-service-grid b, .reference-news-copy h3 { overflow-wrap: anywhere; }
+
+/* Map workspace and filters stay inside their columns on medium screens. */
+.outage-toolbar { grid-template-columns: minmax(200px, 1.4fr) repeat(3, minmax(125px, .8fr)); gap: 10px; }
+.outage-toolbar label { min-width: 0; }
+.outage-toolbar input, .outage-toolbar select { min-width: 0; min-height: 40px; font-size: 12px; }
+.outage-workspace { min-width: 0; grid-template-columns: minmax(0, 1.55fr) minmax(270px, .8fr); }
+.outage-map-wrap, .outage-list-panel { min-width: 0; }
+.outage-list-item { overflow-wrap: anywhere; }
+
+/* Water calculator. Rates are user-entered, never guessed or silently substituted. */
+.water-calculator {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, .8fr);
+  align-items: start; gap: 22px; margin: 28px 0 32px; padding: clamp(18px, 2.5vw, 27px);
+  border: 1px solid #dce8f1; border-radius: 16px;
+  background: linear-gradient(135deg, #f5f9fd 0%, #fff 72%);
+  box-shadow: 0 8px 24px rgba(16, 65, 106, .055);
+}
+.water-calculator-main { min-width: 0; }
+.water-calculator-heading { margin-bottom: 17px; }
+.water-calculator-heading h2 { margin: 4px 0 7px; color: #0b3562; font-size: clamp(21px, 2.3vw, 27px); line-height: 1.18; letter-spacing: -.025em; }
+.water-calculator-heading p { max-width: 680px; margin: 0; color: #667e91; font-size: 12px; line-height: 1.6; }
+.water-calculator-form { display: grid; gap: 13px; }
+.water-meter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.water-meter-card, .water-rates-card { min-width: 0; margin: 0; padding: 14px; border: 1px solid #dfe9f0; border-radius: 12px; background: #fff; }
+.water-meter-card legend, .water-rates-card legend { display: flex; align-items: center; gap: 8px; padding: 0 4px; color: #204d70; font-size: 12px; font-weight: 750; }
+.water-meter-mark { display: inline-grid; width: 28px; height: 28px; place-items: center; border-radius: 8px; background: #eaf4fb; color: #1268a8; font-size: 9px; font-weight: 800; }
+.water-meter-hot .water-meter-mark { background: #fff0e9; color: #a75a37; }
+.water-meter-card label, .water-rates-card label { display: grid; min-width: 0; gap: 5px; margin-top: 10px; color: #536f83; font-size: 10px; font-weight: 650; }
+.water-meter-card input, .water-rates-card input {
+  width: 100%; min-width: 0; min-height: 39px; padding: 8px 10px;
+  border: 1px solid #d7e3eb; border-radius: 8px; background: #fbfdff;
+  color: #173f5d; font: inherit; font-size: 12px; font-variant-numeric: tabular-nums;
+}
+.water-meter-card input:focus, .water-rates-card input:focus { border-color: #75b2d2; outline: 0; box-shadow: 0 0 0 3px rgba(45, 129, 180, .11); }
+.water-meter-volume { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 11px 0 0; padding-top: 9px; border-top: 1px solid #edf2f6; color: #7b8f9d; font-size: 10px; }
+.water-meter-volume strong { color: #164e77; font-size: 12px; font-variant-numeric: tabular-nums; }
+.water-rates-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.water-rates-card label { margin-top: 4px; }
+.water-calculator-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.water-calculator-actions > span { color: #8294a1; font-size: 10px; }
+.water-calculator-summary { display: grid; min-width: 0; gap: 14px; padding: 19px; border: 1px solid #d5e6f0; border-radius: 13px; background: #fff; }
+.water-summary-head h3 { margin: 4px 0 0; color: #123e64; font-size: 17px; line-height: 1.25; }
+.water-summary-rows { display: grid; gap: 0; }
+.water-summary-rows > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #edf2f5; color: #5c7486; font-size: 11px; }
+.water-summary-rows strong { color: #204e70; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.water-summary-rows .water-summary-total { margin-top: 5px; padding: 13px 12px; border: 0; border-radius: 9px; background: #eaf4fa; color: #123e64; font-weight: 750; }
+.water-summary-rows .water-summary-total strong { color: #0b4d7d; font-size: 19px; }
+.water-summary-status { min-height: 34px; margin: 0; padding: 9px 10px; border-radius: 8px; background: #f3f8fb; color: #53748b; font-size: 10px; line-height: 1.45; }
+.water-calculator-disclaimer { margin: 0; color: #8797a2; font-size: 9px; line-height: 1.55; }
+
+/* Subtle, varied reveal animations triggered by the page scroll observer. */
+.has-scroll-reveal .reveal-on-scroll { opacity: 0; transition: opacity .62s ease, transform .62s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); will-change: opacity, transform; }
+.has-scroll-reveal .reveal-rise { transform: translateY(20px); }
+.has-scroll-reveal .reveal-left { transform: translateX(-18px); }
+.has-scroll-reveal .reveal-right { transform: translateX(18px); }
+.has-scroll-reveal .reveal-soft { transform: translateY(12px) scale(.985); }
+.has-scroll-reveal .reveal-on-scroll.is-revealed { opacity: 1; transform: none; }
+.reference-news-card, .reference-service-grid > a, .info-tile, .document-card, .gallery-card, .video-card, .service-card { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.reference-news-card:hover, .reference-service-grid > a:hover, .info-tile:hover, .document-card:hover, .gallery-card:hover, .video-card:hover, .service-card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(16, 65, 106, .10); }
+
+@media (max-width: 1160px) {
+  .site-header .brand { flex-basis: 178px; max-width: 178px; }
+  .site-header .brand-logo { width: 178px; }
+  .site-header .nav-link { padding-inline: 6px; font-size: 10.5px; }
+  .site-header .account-link { padding-inline: 10px; }
+}
+@media (max-width: 980px) {
+  .site-header { position: relative !important; min-height: 68px; background: #fff !important; }
+  .site-header .header-main { min-height: 68px; flex-wrap: nowrap; gap: 8px; }
+  .site-header .brand { flex: 0 1 180px; max-width: 180px; }
+  .site-header .brand-logo { width: 180px; max-height: 48px; }
+  .site-header .main-nav { display: none !important; }
+  .site-header .header-right { margin-left: auto; }
+  .site-header .menu-toggle { display: inline-flex !important; }
+  .site-header .mobile-nav {
+    position: absolute; top: 100%; right: 0; left: 0; z-index: 70;
+    display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px;
+    padding: 12px 18px 16px; border: 0; border-radius: 0 0 13px 13px;
+    background: #fff; box-shadow: 0 14px 28px rgba(16, 54, 94, .12);
+  }
+  .site-header .mobile-nav.open { display: grid; }
+  .site-header .mobile-nav .nav-link { min-height: 40px; justify-content: flex-start; padding: 0 12px; font-size: 12px; }
+  .water-calculator { grid-template-columns: 1fr; }
+  .water-calculator-summary { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .outage-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .outage-search-label { grid-column: 1 / -1; }
+  .outage-workspace { grid-template-columns: 1fr; }
+  .outage-list-panel { border-top: 1px solid #e0e9ee; border-left: 0; }
+  .outage-list { max-height: 320px; }
+  .water-rates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .site-header .header-main { min-height: 64px; }
+  .site-header .brand { flex-basis: 148px; max-width: 148px; }
+  .site-header .brand-logo { width: 148px; max-height: 42px; }
+  .site-header .header-right { gap: 5px; }
+  .site-header .account-link { min-height: 35px; padding: 0 8px; font-size: 9px; }
+  .site-header .menu-toggle { min-height: 35px; padding: 0 9px; font-size: 10px; }
+  .site-header .mobile-nav { grid-template-columns: 1fr; padding-inline: 14px; }
+  .outage-toolbar { grid-template-columns: 1fr; }
+  .outage-search-label { grid-column: auto; }
+  .outage-map { min-height: 320px; }
+  .water-calculator { padding: 17px 14px; border-radius: 13px; }
+  .water-meter-grid, .water-rates-grid { grid-template-columns: 1fr; }
+  .water-calculator-summary { padding: 15px; }
+  .water-summary-rows .water-summary-total strong { font-size: 17px; }
+  .water-calculator-actions { align-items: flex-start; flex-direction: column; }
+  .reference-hero-actions { gap: 8px; }
+  .hero-action-tile { min-height: 67px; }
+}
+@media (max-width: 360px) {
+  .site-header .brand { flex-basis: 126px; max-width: 126px; }
+  .site-header .brand-logo { width: 126px; }
+  .site-header .account-link { padding-inline: 6px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .has-scroll-reveal .reveal-on-scroll { opacity: 1 !important; transform: none !important; will-change: auto; }
+}
+
+
+/* VKS design transfer: persistent header and quiet scrolled state. */
+.site-header {
+  position: sticky !important;
+  top: 0;
+  z-index: 80;
+  transition: background-color .2s ease, box-shadow .2s ease, backdrop-filter .2s ease;
+}
+.page-reference-home .site-header {
+  position: sticky !important;
+  top: 0;
+  margin-bottom: -84px;
+  background: linear-gradient(180deg, rgba(6,42,81,.32), rgba(6,42,81,0));
+}
+.site-header.is-scrolled {
+  background: rgba(255,255,255,.97) !important;
+  box-shadow: 0 7px 22px rgba(12,48,83,.10) !important;
+  backdrop-filter: blur(12px);
+}
+.page-reference-home .site-header.is-scrolled {
+  background: rgba(255,255,255,.97) !important;
+}
+.page-reference-home .site-header.is-scrolled .nav-link,
+.page-reference-home .site-header.is-scrolled .search-link {
+  color: #0b2444 !important;
+  text-shadow: none !important;
+}
+.page-reference-home .site-header.is-scrolled .nav-link.active {
+  color: #1268b5 !important;
+}
+.page-reference-home .site-header.is-scrolled .account-link {
+  color: #092b58 !important;
+  background: #edf5fd !important;
+}
+@media (max-width: 980px) {
+  .page-reference-home .site-header { margin-bottom: -68px; }
+  .page-reference-home .site-header.is-scrolled { background: rgba(255,255,255,.97) !important; }
+}
+@media (max-width: 600px) {
+  .page-reference-home .site-header { margin-bottom: -64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none !important; }
+}
